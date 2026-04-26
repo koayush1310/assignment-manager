@@ -1,99 +1,163 @@
-# Assignment Management System
+# 📚 Assignment Management System
 
-A simple web application for managing assignments for students and faculty.
+A fullstack web application that enables faculty to upload assignments (with PDFs) and students to view them in an organized way based on year, semester, and class.
+
+---
 
 ## 🚀 Live Demo
-https://assignment-management-portal.netlify.app
 
-## 👨‍🏫 Features
-- Faculty can add assignments
-- Students can view assignments
-- Filtering by Year, Semester, and Class
-- PDF viewing support
+👉 https://assignment-management-portal.netlify.app
 
-## 🛠️ Technologies Used
-- React.js
-- JavaScript
-- HTML, CSS
-- localStorage
+---
 
-## ▶️ How to Run Locally
-1. Clone the repo:
-   git clone https://github.com/your-username/assignment-manager.git
+## 🎯 Features
 
-2. Install dependencies:
-   npm install
+### 👨‍🏫 Faculty
 
-3. Run the app:
-   npm start
+* Add assignments with details
+* Upload PDF files
+* Automatic storage in cloud (Supabase Storage)
 
-# Getting Started with Create React App
+### 👨‍🎓 Students
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+* View assignments easily
+* Filter by:
 
-## Available Scripts
+  * Year
+  * Semester
+  * Class
+* Open/download assignment PDFs
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## 🛠️ Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Frontend
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+* React.js
+* JavaScript
+* HTML5 & CSS3
 
-### `npm test`
+### Backend (BaaS)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+* Supabase (PostgreSQL Database)
+* Supabase Storage (for PDF uploads)
+* Supabase APIs
 
 ### Deployment
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+* Netlify (CI/CD with GitHub)
 
-### `npm run build` fails to minify
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## 🗄️ Database Structure
+
+**Table: assignments**
+
+| Column   | Type |
+| -------- | ---- |
+| id       | int  |
+| year     | text |
+| semester | text |
+| subject  | text |
+| type     | text |
+| class    | text |
+| deadline | text |
+| pdf_url  | text |
+
+---
+
+## 🔐 Security
+
+* Row Level Security (RLS) enabled
+* Policies configured for:
+
+  * Insert (Faculty uploads)
+  * Select (Students view)
+
+---
+
+## 📂 Project Structure
+
+```text
+src/
+ ├── components/
+ │    ├── AssignmentCard.js
+ │    ├── AssignmentForm.js
+ │    └── Navbar.js
+ │
+ ├── pages/
+ │    ├── FacultyPage.js
+ │    ├── StudentPage.js
+ │    └── RoleSelection.js
+ │
+ ├── supabaseClient.js
+ └── App.js
+```
+
+---
+
+## ▶️ How to Run Locally
+
+1. Clone the repository
+
+```bash
+git clone https://github.com/koayush1310/assignment-manager.git
+```
+
+2. Install dependencies
+
+```bash
+npm install
+```
+
+3. Add environment variables
+
+Create a `.env` file:
+
+```env
+REACT_APP_SUPABASE_URL=your_url
+REACT_APP_SUPABASE_ANON_KEY=your_key
+```
+
+4. Start the project
+
+```bash
+npm start
+```
+
+---
+
+## 📦 Deployment
+
+* Connected GitHub repository to Netlify
+* Automatic deployment on push
+* Production build using:
+
+```bash
+npm run build
+```
+
+---
+
+## 🔮 Future Enhancements
+
+* User authentication (Faculty login)
+* Notifications for deadlines
+* Assignment submission system
+* Admin dashboard
+* Mobile responsiveness
+
+---
+
+## 👨‍💻 Author
+
+Ayush
+
+---
+
+## ⭐ Note
+
+This project demonstrates a complete **fullstack implementation using React + Supabase**, including file storage and real-time data handling.
+
+---
